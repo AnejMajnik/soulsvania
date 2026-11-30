@@ -518,7 +518,7 @@ tracks/2/path = NodePath("StateMachine/Attack/AttackStateMachine/BeamAttack")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.8, 1.5),
+"times": PackedFloat32Array(0.75, 1.5),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -539,6 +539,20 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("StateMachine/Attack/AttackStateMachine/BeamAttack")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"tracking_off"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_mskqn"]

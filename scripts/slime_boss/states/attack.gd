@@ -22,7 +22,8 @@ func choose_attack() -> State:
 	var weights: Dictionary = {}
 	
 	if slime_boss.health > slime_boss.max_health / 2:
-		weights = {dash_attack: 0.5, jump_attack: 0.5}
+		#weights = {dash_attack: 0.5, jump_attack: 0.5}
+		weights = {beam_attack: 1.0}
 	else:
 		var far: bool = slime_boss.global_position.distance_to(player.global_position) > 150
 		if far:

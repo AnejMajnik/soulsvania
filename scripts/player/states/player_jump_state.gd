@@ -4,7 +4,6 @@ extends State
 @export var idle_state: State
 @export var move_state: State
 @export var combo_attack_state: State
-@export var dash_state: State
 
 # Reference to player
 @export var player: Player

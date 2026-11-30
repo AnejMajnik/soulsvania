@@ -766,34 +766,31 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3]
 }
-tracks/2/type = "method"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".")
+tracks/2/path = NodePath("Sounds/Dash:playing")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.24),
-"transitions": PackedFloat32Array(1, 1),
-"values": [{
-"args": [true],
-"method": &"flip_invulnerable"
-}, {
-"args": [false],
-"method": &"flip_invulnerable"
-}]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sounds/Dash:playing")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StateMachine/Dash")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.23333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_4ni07"]
@@ -1063,7 +1060,6 @@ material = SubResource("ShaderMaterial_f1ej7")
 position = Vector2(1, -16)
 sprite_frames = SubResource("SpriteFrames_nrent")
 animation = &"idle"
-frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1016761409]
 unique_name_in_owner = true
@@ -1171,12 +1167,11 @@ dash_state = NodePath("../Dash")
 player = NodePath("../..")
 metadata/_custom_type_script = "uid://bt027fcrq1hh2"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=503592196 node_paths=PackedStringArray("idle_state", "move_state", "combo_attack_state", "dash_state", "player")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=503592196 node_paths=PackedStringArray("idle_state", "move_state", "combo_attack_state", "player")]
 script = ExtResource("6_tuyoq")
 idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 combo_attack_state = NodePath("../ComboHit1")
-dash_state = NodePath("../Dash")
 player = NodePath("../..")
 metadata/_custom_type_script = "uid://bt027fcrq1hh2"
 
@@ -1211,10 +1206,6 @@ idle_state = NodePath("../Idle")
 move_state = NodePath("../Move")
 metadata/_custom_type_script = "uid://bt027fcrq1hh2"
 
-[node name="DashTimer" type="Timer" parent="StateMachine/Dash" unique_id=2069934668]
-wait_time = 0.18
-one_shot = true
-
 [node name="Dead" type="Node" parent="StateMachine" unique_id=923609258]
 script = ExtResource("20_60mlk")
 metadata/_custom_type_script = "uid://bt027fcrq1hh2"
@@ -1236,6 +1227,5 @@ one_shot = true
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/HeavyAttack" method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="Hit1Area" to="." method="_on_combo_attack_area_2d_body_entered"]
 [connection signal="body_exited" from="Hit1Area" to="." method="_on_combo_attack_area_2d_body_exited"]
-[connection signal="timeout" from="StateMachine/Dash/DashTimer" to="StateMachine/Dash" method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="Timers/DashCooldown" to="." method="_on_dash_cooldown_timeout"]
 [connection signal="timeout" from="Timers/SlowDownTimer" to="." method="_on_slow_down_timer_timeout"]

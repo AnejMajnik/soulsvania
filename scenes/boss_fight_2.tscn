@@ -66,6 +66,18 @@ distance = -14.0
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e204l"]
 distance = -24.0
 
+[sub_resource type="Gradient" id="Gradient_di8m7"]
+offsets = PackedFloat32Array(0.18181819, 0.72727275)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nrent"]
+gradient = SubResource("Gradient_di8m7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
 [node name="BossFight2" type="Node2D" unique_id=1403073699]
 script = ExtResource("1_jfby3")
 
@@ -92,7 +104,7 @@ position = Vector2(-265, 57)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=315314557]
 unique_name_in_owner = true
-position = Vector2(0, -100)
+position = Vector2(0, -120)
 zoom = Vector2(4, 4)
 limit_left = -290
 limit_right = 495
@@ -129,3 +141,9 @@ shape = SubResource("WorldBoundaryShape2D_nrent")
 position = Vector2(479, -1)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_e204l")
+
+[node name="Sun" type="PointLight2D" parent="." unique_id=1123469456]
+position = Vector2(77, -188)
+color = Color(1, 0.46666667, 1, 0.8509804)
+energy = 0.5
+texture = SubResource("GradientTexture2D_nrent")

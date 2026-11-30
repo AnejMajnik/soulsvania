@@ -2,7 +2,6 @@ extends State
 
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var player: Player = owner
-@onready var dash_timer: Timer = $DashTimer
 
 @export var idle_state: State
 @export var move_state: State
@@ -21,7 +20,6 @@ func enter_state() -> void:
 func dash() -> void:
 	var direction = player.get_current_direction()
 	player.velocity.x = DASH_SPEED * direction
-	dash_timer.start()
 	
 
 func finish() -> void:
@@ -35,6 +33,3 @@ func finish() -> void:
 		switch_state.emit(move_state)
 	else:
 		switch_state.emit(idle_state)
-
-func _on_dash_timer_timeout() -> void:
-	finish()
