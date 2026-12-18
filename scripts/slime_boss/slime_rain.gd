@@ -17,7 +17,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y += gravity * delta
 		position += velocity * delta
 	
-
 func _on_body_entered(body: Node2D) -> void:
 	rain_sound.play()
 	if body.is_in_group("foreground"):

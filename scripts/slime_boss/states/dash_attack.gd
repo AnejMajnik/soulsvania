@@ -8,6 +8,7 @@ extends State
 @onready var ray_cast_right: RayCast2D = %RayCastRight
 
 @onready var slam: AudioStreamPlayer2D = %Slam
+@onready var stretch: AudioStreamPlayer2D = $Stretch
 
 const DASH_SPEED = 680
 const DAMAGE: int = 30
@@ -44,6 +45,7 @@ func change_substate(new_state: Substate) -> void:
 			check_direction()
 			slime_boss.play_animation("dash_telegraph")
 			telegraph_timer.start()
+			stretch.play()
 		Substate.ATTACK:
 			slime_boss.play_animation("dash_attack")
 			attack()
